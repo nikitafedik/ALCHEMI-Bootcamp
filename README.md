@@ -2,158 +2,163 @@
 
 <img src="shared/alchemi-banner-left.png" alt="NVIDIA ALCHEMI: AI for Chemistry and Materials Science" width="100%">
 
-# NVIDIA ALCHEMI Tutorials
+# NVIDIA ALCHEMI Toolkit tutorials
 
-Hands-on notebooks for building GPU-accelerated atomistic simulations with
-NVIDIA ALCHEMI.
+[**Launch the ALCHEMI tutorials on NVIDIA Brev**](https://bit.ly/learn-alchemi)
 
-[ALCHEMI overview](https://developer.nvidia.com/cuda/cuda-x-libraries/alchemi) ·
-[Toolkit documentation](https://nvidia.github.io/nvalchemi-toolkit/) ·
-[Toolkit examples](https://nvidia.github.io/nvalchemi-toolkit/examples/) ·
-[Toolkit source](https://github.com/NVIDIA/nvalchemi-toolkit) ·
-[Toolkit-Ops documentation](https://nvidia.github.io/nvalchemi-toolkit-ops/) ·
-[Toolkit-Ops examples](https://nvidia.github.io/nvalchemi-toolkit-ops/examples/index.html) ·
-[Toolkit-Ops source](https://github.com/NVIDIA/nvalchemi-toolkit-ops)
+Build GPU-accelerated atomistic simulation workflows with NVIDIA ALCHEMI
+Toolkit. The tutorials come in two tracks:
 
-## About ALCHEMI Toolkit
+- **Agentic track (default):** you direct a coding agent, and the agent writes the
+  Toolkit code. The quick tour and nine lessons.
+- **Core track:** you read and run the Toolkit code yourself. Four modules.
 
-NVIDIA ALCHEMI brings together domain-specific NIM microservices, Toolkit, and
-Toolkit-Ops for chemistry and materials simulation. This repository teaches the
-Toolkit path through runnable notebooks.
+**Both tracks start with [00, Toolkit quick tour](notebooks/alchemi-core-00-quick-tour.ipynb).**
 
-ALCHEMI Toolkit is a GPU-first Python framework for atomic simulation. Its APIs
-cover graph-aware atomic data, model wrappers, batched relaxation and molecular
-dynamics, hooks, data loading, model composition, and distributed workflows.
-Toolkit-Ops supplies GPU-accelerated primitives for neighbor lists, geometry
-optimization, molecular dynamics, dispersion, and electrostatics.
+## Agentic track
 
-## Start with the Core Playbook
+In each lesson you write the prompt, your agent writes the step's code into
+the notebook, you read it and run it, and the agent analyzes the result
+against a validated run. The lessons do not require you to write code: your
+ideas and your domain expertise decide what gets done.
 
-**[Open the ALCHEMI Core Playbook](notebooks/00-core-playbook/alchemi-core-playbook.ipynb)**
 
-The Core Playbook starts with a simple molecule and moves through the main
-Toolkit objects and workflows:
+|     | Lesson                                                                                           | What you will do                                                                                               |
+| --- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| 00  | [Toolkit quick tour](notebooks/alchemi-core-00-quick-tour.ipynb) | Choose research systems and run a complete batched relaxation. |
+| 01  | [Meet your agent](notebooks/alchemi-agent-01-meet-your-agent.ipynb)                              | Get your agent working with you on chemistry and materials problems, using Toolkit, in ten minutes.            |
+| 02  | [Many molecules, one batch](notebooks/alchemi-agent-02-many-molecules-one-batch.ipynb)           | Learn how to batch structures in Toolkit, pack them into one batch, and save what you compute.                    |
+| 03  | [Ready-made](notebooks/alchemi-agent-03-ready-made.ipynb)                                        | Relax a batch of crystals and run dynamics on them with models supported out of the box.                       |
+| 04  | [Made to order](notebooks/alchemi-agent-04-made-to-order.ipynb)                                  | Compose one model from an MLIP, electrostatics and dispersion, and see what each term adds.                    |
+| 05  | [Guest model](notebooks/alchemi-agent-05-guest-model.ipynb)                                      | Wrap your own model, or one you just read about, to run in Toolkit.                                            |
+| 06  | [Hooked in at every step](notebooks/alchemi-agent-06-hooked-in-at-every-step.ipynb)              | Record your own quantities, hold atoms in place and stop a single system while a batch runs.                   |
+| 07  | [One out, one in](notebooks/alchemi-agent-07-one-out-one-in.ipynb)                               | Run a multi-stage MD study on thousands of trajectories and keep the GPU full from the first step to the last. |
+| 08  | [Paths of least resistance, batched](notebooks/alchemi-agent-08-paths-of-least-resistance.ipynb) | Find reaction paths for many systems in one batch and test their saddle points.                                |
+| 09  | [Small-batch distilled](notebooks/alchemi-agent-09-small-batch-distilled.ipynb)                  | Build a dataset and distill a small, fast model for your task.                                                 |
 
-`ASE structure → AtomicData → Batch → Zarr → model → hooks → FIRE2`
 
-You will build and inspect atomic data, pack molecules into a batch, save and
-load records, evaluate an AIMNet2 model, inspect how the same `Batch` is used
-with MACE, attach hooks, and run a batched FIRE2 relaxation. Short previews
-introduce molecular dynamics, fused stages, inflight batching, fine-tuning, and
-domain parallelism.
+### Bring an agent
 
-## Install and run
+The agentic track needs a coding agent that runs in a terminal. On the Brev
+instance two are installed, and both are already connected to JupyterLab
+through MCP and to the `nvalchemi-toolkit` skill:
 
-### Local installation
 
-Install [`uv`](https://docs.astral.sh/uv/), then create the saved environment
-from the repository root:
+| Agent                        | Start it with            | What you need                                                                                                                                     |
+| ---------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code                  | `claude`                 | your own account                                                                                                                                  |
+| Codex                        | `codex`                  | your own account                                                                                                                                  |
+| Codex on a free NVIDIA model | `codex --profile nvidia` | a free API key from [build.nvidia.com](https://build.nvidia.com); see [Run your agent on a free NVIDIA model](deployment/nvidia-models/README.md) |
 
-```bash
-./scripts/v3-sync
-```
 
-Launch JupyterLab through the same environment:
+Open a terminal in JupyterLab (**File > New > Terminal**), start the agent,
+and point it to [`notebooks/AGENT-GUIDE.md`](notebooks/AGENT-GUIDE.md).
+After the quick tour,
+[Meet your agent](notebooks/alchemi-agent-01-meet-your-agent.ipynb) takes
+you through the first prompt.
 
-```bash
-./scripts/v3-run jupyter lab
-```
+An agent without MCP tools works too: it writes each step to a file, and you %load that file into the notebook cell. Lesson 01 shows both ways.
 
-The notebook uses CUDA when a compatible NVIDIA GPU is available and selects
-smaller workloads for its CPU path. [`uv.lock`](uv.lock) records the Python
-environment, and
-[`environment/runtime-pins.toml`](environment/runtime-pins.toml) records the
-Toolkit, Toolkit-Ops, model, and data sources used by the course.
+## Core track
 
-### Container installation
+The Core track teaches the core concepts and workflows of NVIDIA ALCHEMI
+Toolkit the old-fashioned way - through code you read and run yourself.
 
-The container uses the same `uv.lock` and runtime checks as the local
-installation. Its build downloads and verifies AIMNet and D3, then downloads
-and loads the `medium-0b2` MACE checkpoint. Docker and the NVIDIA Container
-Toolkit are required on the host.
 
-Build the image with your user and group IDs so files saved from Jupyter remain
-owned by your account:
+|     | Module                                                                                        | What you will do                                                                                   | Time      |
+| --- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------: |
+| 00  | [Toolkit quick tour](notebooks/alchemi-core-00-quick-tour.ipynb)                              | Choose research systems and run a complete batched relaxation.                                     | 5–10 min  |
+| 01  | [Toolkit fundamentals and data structures](notebooks/alchemi-core-01-data-and-batching.ipynb) | Create `AtomicData`, pack several structures into a `Batch`, and work with Zarr data.              | 30 min    |
+| 02  | [Simulate and compose](notebooks/alchemi-core-02-models-and-simulation.ipynb)                 | Compose a model and control molecular dynamics with a bias hook; optionally debug a failed update. | 40 min    |
+| 03  | [Scale a study](notebooks/alchemi-core-03-scale-a-study.ipynb)                                | Build fixed-stage, `FusedStage`, and inflight routes for one molecular study.                      | 15–20 min |
 
-```bash
-docker build \
-  --build-arg USER_ID="$(id -u)" \
-  --build-arg GROUP_ID="$(id -g)" \
-  --tag alchemi-v3-core:local \
-  .
-```
+For reference: [📦 Toolkit docs](https://nvidia.github.io/nvalchemi-toolkit/) and
+[📄 Toolkit examples](https://nvidia.github.io/nvalchemi-toolkit/examples/).
 
-Create a Jupyter token and start the container. This example publishes Jupyter
-on the host loopback address at port 8893:
+## Prerequisites
 
-```bash
-mkdir -p .alchemi-runtime
-python3 -c 'import secrets; print(secrets.token_urlsafe(24))' \
-  > .alchemi-runtime/jupyter-token
-chmod 600 .alchemi-runtime/jupyter-token
+### Background
 
-docker run --detach \
-  --gpus all \
-  --name alchemi-v3-core \
-  --restart unless-stopped \
-  --shm-size=8g \
-  --publish 127.0.0.1:8893:8888 \
-  --env JUPYTER_TOKEN="$(<.alchemi-runtime/jupyter-token)" \
-  --volume "$PWD:/workspace" \
-  alchemi-v3-core:local
-```
+- some familiarity with basic computational chemistry
+- for the agentic track: a coding agent you can use (see
+[Bring an agent](#bring-an-agent))
 
-Check the server and the saved runtime:
+### Hardware
+
+- a CUDA-capable NVIDIA GPU
+
+## Running the tutorials
+
+### Launch on NVIDIA Brev
+
+[**Launch the ALCHEMI tutorials on NVIDIA Brev**](https://bit.ly/learn-alchemi)
+
+### Run the tutorials locally
+
+Install [`uv`](https://docs.astral.sh/uv/getting-started/installation/), clone
+this repository, and run these commands from the repository root.
+
+Create `.venv` from the exact packages recorded in `uv.lock`:
 
 ```bash
-docker logs alchemi-v3-core
-docker exec alchemi-v3-core \
-  ./scripts/v3-run python environment/check_runtime.py
-docker exec alchemi-v3-core nvidia-smi
+uv sync --locked --managed-python --python 3.12.13 \
+  --no-default-groups --group kernel --group lab
 ```
 
-Open `http://127.0.0.1:8893/lab` and enter the token stored in
-`.alchemi-runtime/jupyter-token`.
+This installs the tutorial runtime, Jupyter kernel support, and JupyterLab. It
+leaves contributor test tools out of the learner environment. The managed
+Python build includes the C headers used when Torch first compiles CUDA code.
 
-Use `docker stop alchemi-v3-core` and `docker start alchemi-v3-core` to stop
-and restart the saved server.
-
-### Connect to a remote host
-
-When the container runs on `ws-loc`, keep its published port on the remote
-loopback address. Start this tunnel in a terminal on your computer:
+Download and verify the model files used by the tutorials:
 
 ```bash
-ssh -x -N -o ExitOnForwardFailure=yes \
-  -L 127.0.0.1:8891:127.0.0.1:8893 \
-  ws-loc
+uv run --locked --no-sync --env-file environment/runtime.env \
+  python environment/prewarm_assets.py
 ```
 
-Keep that terminal open, then visit `http://127.0.0.1:8891/lab` and enter the
-token from the remote `.alchemi-runtime/jupyter-token` file.
+Start JupyterLab:
 
-## Tentative roadmap
+```bash
+uv run --locked --no-sync --env-file environment/runtime.env jupyter lab
+```
 
-Planned work is grouped into three tracks:
+Open the URL printed by JupyterLab and begin with Module 00.
 
-- **Deep dives:** focused notebooks on Toolkit data, model interfaces,
-  simulation workflows, storage, performance, and distributed execution.
-- **R&D examples:** research-oriented adsorption and melting workflows that
-  connect Toolkit APIs to complete computational studies.
-- **Domain challenges:** larger, open-ended exercises with a scientific goal,
-  a defined starting point, and results learners can inspect and compare.
+For the agentic track, add the MCP packages to the environment and start
+JupyterLab with its MCP endpoint, so your agent can read and fill notebook
+cells:
 
-## Developers who shaped the tutorials
+```bash
+uv sync --locked --managed-python --python 3.12.13 \
+  --no-default-groups --group kernel --group lab --group mcp
+scripts/start-lab-mcp.sh
+```
 
-- [Ryan Reese](https://github.com/Ryan-Reese) created the melting-point study
-  using NVIDIA ALCHEMI Toolkit.
+After Module 00, continue with Meet your agent.
+
+For VS Code, open a notebook and select `.venv/bin/python` under **Select
+Kernel > Python Environments**.
+
+`pyproject.toml` declares the packages, and [`uv.lock`](uv.lock) records their
+exact resolved versions. [`environment/runtime-pins.toml`](environment/runtime-pins.toml)
+records the Toolkit commits and model checksums.
+
+## Contributors
+
+- [Ryan Reese](https://github.com/Ryan-Reese) created the ALCHEMI Toolkit
+melting-point study.
 - [Anoushka Bhutani](https://github.com/anoushka2000) developed companion
-  tutorial challenges planned for a future release.
+tutorial challenges.
 
 ## License
 
-This repository is licensed under Apache 2.0. See [LICENSE](LICENSE).
+NVIDIA-authored source and course diagrams are licensed under
+[Apache 2.0](LICENSE). The NVIDIA course banner and NVIDIA marks are excluded
+from that grant.
 
-Models, checkpoints, datasets, figures, and downloaded runtime files may have
-separate terms. Review [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the
-README beside each input before redistribution.
+Third-party packages, model checkpoints, CUDA components, data, and viewer code
+use their own terms. NCI Atlas data are distributed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with attribution and
+change notices. See
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and
+[SOURCES_AND_LICENSES.md](SOURCES_AND_LICENSES.md).
